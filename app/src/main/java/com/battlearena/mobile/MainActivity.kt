@@ -83,7 +83,7 @@ private class ArenaView : View {
         super.onDraw(c)
         val w=width.toFloat(); val h=height.toFloat()
         c.drawColor(Color.rgb(12,18,35))
-        paint.color=Color.rgb(20,39,55); c.drawRoundRect(RectF(18,18,w-18,h-18),28f,28f,paint)
+        paint.color=Color.rgb(20,39,55); c.drawRoundRect(RectF(18f,18f,w-18f,h-18f),28f,28f,paint)
         paint.color=Color.rgb(35,66,73); paint.style=Paint.Style.STROKE; paint.strokeWidth=5f
         c.drawCircle(w/2,h*.52f,min(w,h)*.39f,paint); paint.style=Paint.Style.FILL
         for(i in 0..7) { paint.color=Color.argb(25,255,255,255); c.drawLine(28f,h*.18f+i*h*.085f,w-28f,h*.18f+i*h*.085f,paint) }
