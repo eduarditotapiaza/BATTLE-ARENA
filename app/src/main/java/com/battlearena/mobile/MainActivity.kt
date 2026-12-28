@@ -1,6 +1,7 @@
 package com.battlearena.mobile
 
 import android.app.Activity
+import android.content.Context
 import android.os.Bundle
 import android.view.View
 import android.graphics.Canvas
@@ -17,7 +18,7 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
         window.statusBarColor = Color.rgb(12, 18, 35)
         window.navigationBarColor = Color.rgb(12, 18, 35)
-        setContentView(ArenaView())
+        setContentView(ArenaView(this))
     }
 }
 
@@ -36,7 +37,12 @@ private class ArenaView : View {
     private var message = "¡QUE COMIENCE LA BATALLA!"
     private val tick = object : Runnable { override fun run() { update(); invalidate(); handler.postDelayed(this, 32) } }
 
-    constructor() : super(null) { reset() }
+    constructor(context: Context) : super(context) { reset() }
+
+    override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
+        super.onSizeChanged(w, h, oldw, oldh)
+        if (w > 68 && h > 100) reset()
+    }
     override fun onAttachedToWindow() { super.onAttachedToWindow(); handler.post(tick) }
     override fun onDetachedFromWindow() { handler.removeCallbacks(tick); super.onDetachedFromWindow() }
 
@@ -54,6 +60,7 @@ private class ArenaView : View {
         val now = System.currentTimeMillis()
         val dt = ((now-last)/1000f).coerceIn(0f,.06f); last=now
         if (!running) return
+        if (width <= 68 || height <= 100) return
         val w=width.toFloat(); val h=height.toFloat()
         val alive=fighters.filter { it.alive }
         if (alive.size <= 1) { running=false; message=if(alive.isNotEmpty()) "🏆 ${alive[0].name} ES EL CAMPEÓN" else "FIN DE LA PARTIDA"; return }
